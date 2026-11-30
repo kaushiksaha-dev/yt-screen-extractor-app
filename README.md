@@ -59,10 +59,10 @@ An intelligent desktop application that ingests YouTube videos, automatically id
 ## 🚀 Quick Start / How to Run
 
 ### Option 1: Standalone Windows App (No Python Required)
-1. Download the latest release: [**Download YTScreenExtractor-Windows.zip**](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases).
-2. Extract the ZIP file to any folder on your PC.
+1. Download the release: [**⚡ Download YTScreenExtractor-v1.0-Windows.zip**](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/download/v1.0.0/YTScreenExtractor-v1.0-Windows.zip) (or view the [v1.0.0 Release Notes](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/tag/v1.0.0)).
+2. Extract the ZIP file to any folder on your PC (e.g. `C:\YTScreenExtractor`).
 3. Double-click `YTScreenExtractor.exe`.
-4. The application will automatically launch in your default web browser at `http://localhost:8501`.
+4. The application will automatically open in your default web browser — ready to use!
 
 ### Option 2: Using the Desktop Launcher
 1. Paste any YouTube video or playlist URL.
