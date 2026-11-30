@@ -1,0 +1,109 @@
+# 📺 YT Screen Extractor
+
+[![Release](https://img.shields.io/badge/Release-v1.0.0-blue.svg?style=flat-square)](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B-informational?style=flat-square)](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases)
+[![License](https://img.shields.io/badge/License-Proprietary-red.svg?style=flat-square)](LICENSE)
+
+An intelligent desktop application that ingests YouTube videos, automatically identifies every unique presentation screen (slides, code editors, diagrams, digital whiteboards), eliminates duplicate transition frames, and compiles them into **Clickable PDFs**, **Obsidian/Notion Markdown Note Bundles**, and **16:9 PowerPoint Presentation Decks (.pptx)**.
+
+---
+
+<p align="center">
+  <img src="assets/demo_walkthrough.gif" alt="YT Screen Extractor Animated Walkthrough" width="100%" style="border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);">
+</p>
+
+---
+
+## ⚡ Key Highlights
+
+- **⚡ Fast Stream Mode (Zero-Download for 12+ Hour Videos)**:
+  - Streams frames directly over the network via direct HTTPS video streams.
+  - No need to wait for or store 10–15 GB of raw video files on your hard drive!
+  - Processes a 1-hour presentation in **under 30 seconds** (~100x real-time speed).
+
+- **📌 YouTube Chapter-Based Extraction**:
+  - Automatically parses official YouTube chapters and description timestamps.
+  - Allows extracting the entire video or **filtering by specific chapters** (e.g. only *"Chapter 3: React Hooks"*).
+  - All output slides and note headers are tagged with their chapter name.
+
+- **📄 Clickable Landscape PDF Reports**:
+  - Embedded compressed JPEG streams (`ImageReader`) with ReportLab canvas stream compression.
+  - Every single slide includes a clickable YouTube hyperlink (`https://youtu.be/...&t=142`) jumping directly to the exact second in the video.
+  - **AI Context Window Presets**: Optional auto-splitting for **Claude (25 MB limit)** and **Gemini (90 MB limit)**.
+
+- **📝 Obsidian & Notion Note Bundle Export (.ZIP)**:
+  - Generates an AI- and note-taking-ready ZIP bundle with a clean `Notes.md` file, linked high-res images, a Table of Contents, and clickable timestamps.
+
+- **📊 16:9 Widescreen PowerPoint Presentation (.pptx)**:
+  - Generates real presentation slides ready for editing, presenting, or archiving, with clickable links and speaker notes.
+
+- **🔍 Side-by-Side Slide Comparison & Difference Heatmap**:
+  - Compare any two extracted screens side-by-side with an automated OpenCV pixel difference heatmap highlighting newly typed code lines.
+
+- **📺 In-App Video Scrubbing Preview**:
+  - Mini embedded video preview inside each gallery card to verify spoken audio context without leaving the tab.
+
+- **🎨 Modern Dark Tech UI**:
+  - Sleek obsidian theme with glassmorphism cards, glowing ambient lighting, and responsive pagination.
+
+---
+
+## 🖥️ User Interface Preview
+
+<p align="center">
+  <img src="assets/ui_preview.png" alt="YT Screen Extractor UI Preview" width="100%" style="border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+</p>
+
+---
+
+## 🚀 Quick Start / How to Run
+
+### Option 1: Standalone Windows App (No Python Required)
+1. Download the latest release: [**Download YTScreenExtractor-Windows.zip**](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases).
+2. Extract the ZIP file to any folder on your PC.
+3. Double-click `YTScreenExtractor.exe`.
+4. The application will automatically launch in your default web browser at `http://localhost:8501`.
+
+### Option 2: Using the Desktop Launcher
+1. Paste any YouTube video or playlist URL.
+2. Select your desired settings (Auto Adaptive Sampling or Chapter Selection).
+3. Click **🚀 Extract Screens**.
+4. Download your **PDF**, **Obsidian Notes**, or **PowerPoint Deck** with 1 click!
+
+---
+
+## ⚙️ How It Works (Engine Architecture)
+
+```
+YouTube Video Stream / URL
+           │
+           ▼
+[ Adaptive Coarse-to-Fine Scan ] ───► Probes at 2s–10s strides
+           │
+           ▼
+[ Hybrid Frame Differencing ]   ───► Combines Perceptual Hashing (pHash)
+                                      & Normalized Structural Pixel Diff
+           │
+           ▼
+[ Transition Refinement Pass ]  ───► 1-second fine scan to lock exact Last-Stable-Frame
+           │
+           ▼
+[ Quality & Blurring Filters ]  ───► Laplacian variance blur check + 20% webcam mask
+           │
+           ▼
+┌───────────────────────────────┬───────────────────────────────┐
+│                               │                               │
+▼                               ▼                               ▼
+Clickable Landscape PDF      Obsidian Notes Bundle      PowerPoint Presentation
+  (.pdf with hyperlinks)       (Notes.md + screens/)           (.pptx 16:9)
+```
+
+---
+
+## 👤 Author & Support
+
+Developed by **Kaushik Saha**  
+- **GitHub**: [@kaushiksaha-dev](https://github.com/kaushiksaha-dev)  
+- **LinkedIn**: [Kaushik Saha](https://linkedin.com/in/)  
+
+If you find this project useful, please consider giving it a ⭐ on GitHub!
