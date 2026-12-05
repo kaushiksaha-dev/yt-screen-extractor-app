@@ -1,6 +1,6 @@
 # 📺 YT Screen Extractor
 
-[![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg?style=flat-square)](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases)
+[![Release](https://img.shields.io/badge/Release-v1.2.0-blue.svg?style=flat-square)](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B-informational?style=flat-square)](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases)
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg?style=flat-square)](LICENSE)
 
@@ -30,11 +30,15 @@ An intelligent desktop application that ingests YouTube videos, automatically id
   - Every single slide includes a clickable YouTube hyperlink (`https://youtu.be/...&t=142`) jumping directly to the exact second in the video.
   - **AI Context Window Presets**: Optional auto-splitting for **Claude (25 MB limit)** and **Gemini (90 MB limit)**.
 
+- **📝 Full Timestamped Video Transcript (`.txt`) & Spoken Slide Alignment**:
+  - Fetches full YouTube subtitles/auto-captions in seconds (even for 5h–12h courses) into a clean, chapter-grouped `[HH:MM:SS]` `.txt` file with interactive keyword search in-app.
+  - Automatically aligns the exact spoken audio segment for each screen inside **Obsidian `Notes.md`** (plus bundled `Transcript.txt`) and **PowerPoint `.pptx` Speaker Notes**.
+
 - **📝 Obsidian & Notion Note Bundle Export (.ZIP)**:
-  - Generates an AI- and note-taking-ready ZIP bundle with a clean `Notes.md` file, linked high-res images, a Table of Contents, and clickable timestamps.
+  - Generates an AI- and note-taking-ready ZIP bundle with a clean `Notes.md` file, `Transcript.txt`, linked high-res images, Table of Contents, and clickable timestamps.
 
 - **📊 16:9 Widescreen PowerPoint Presentation (.pptx)**:
-  - Generates real presentation slides ready for editing, presenting, or archiving, with clickable links and speaker notes.
+  - Generates real presentation slides ready for editing, presenting, or archiving, with clickable links and transcript-synced speaker notes.
 
 - **🔍 Side-by-Side Slide Comparison & Difference Heatmap**:
   - Compare any two extracted screens side-by-side with an automated OpenCV pixel difference heatmap highlighting newly typed code lines.
@@ -79,7 +83,7 @@ Tested live on an **11 hour 55 minute (`11:55:15`)** full Data Engineering cours
 ## 🚀 Quick Start / How to Run
 
 ### Option 1: Standalone Windows App (No Python Required)
-1. Download the latest release: [**⚡ Download YTScreenExtractor-v1.1-Windows.zip**](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/download/v1.1.0/YTScreenExtractor-v1.1-Windows.zip) (or view the [v1.1.0 Release Notes](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/tag/v1.1.0)).
+1. Download the latest release: [**⚡ Download YTScreenExtractor-v1.2-Windows.zip**](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/download/v1.2.0/YTScreenExtractor-v1.2-Windows.zip) (or view the [v1.2.0 Release Notes](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/tag/v1.2.0)).
 2. Extract the ZIP file to any folder on your PC (e.g. `C:\YTScreenExtractor`).
 3. Double-click `YTScreenExtractor.exe`.
 4. The application will automatically open in your default web browser — ready to use!
