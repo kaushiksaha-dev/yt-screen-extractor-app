@@ -55,6 +55,27 @@ An intelligent desktop application that ingests YouTube videos, automatically id
 
 ---
 
+## 🏆 Real-World Stress Test (12-Hour Course Benchmark)
+
+Tested live on an **11 hour 55 minute (`11:55:15`)** full Data Engineering course in **1080p Full HD** using **v1.1.0 Turbo Mode**:
+
+<p align="center">
+  <img src="assets/benchmark_12h_turbo.jpg" alt="12-Hour YouTube Course Extraction Benchmark" width="100%" style="border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);">
+</p>
+
+| Metric | Result (`v1.1.0 Turbo • 1080p`) |
+| :--- | :--- |
+| **Video Duration** | `11:55:15` (nearly 12 hours) |
+| **Unique Screens Extracted** | `292` slides/code/architecture screens |
+| **Total Processing Time** | **`23m 9s`** (**`30.9x` real-time speed**) |
+| **Landscape Clickable PDF** | `31.3 MB` |
+| **PowerPoint Deck (.PPTX)** | `139.6 MB` |
+| **Obsidian Notes Bundle (.ZIP)** | `143.2 MB` |
+
+> ⚡ **Speed Leap**: Upgraded from sequential HLS scanning (`6.6x` real-time speed on a 5h 43m course → `52m 7s`) to **Multi-Threaded PyAV Keyframe Turbo (`30.9x` real-time speed at 1080p / `~80x` at 720p)**.
+
+---
+
 ## 🚀 Quick Start / How to Run
 
 ### Option 1: Standalone Windows App (No Python Required)
@@ -74,27 +95,26 @@ An intelligent desktop application that ingests YouTube videos, automatically id
 ## ⚙️ How It Works (Engine Architecture)
 
 ```
-YouTube Video Stream / URL
+YouTube Video URL (1080p / 720p Direct HTTPS H.264)
            │
            ▼
-[ Adaptive Coarse-to-Fine Scan ] ───► Probes at 2s–10s strides
+[ Chunked H.264 Stream / Multi-Thread Split ] ───► Splits across 1–8 parallel worker threads
            │
            ▼
-[ Hybrid Frame Differencing ]   ───► Combines Perceptual Hashing (pHash)
-                                      & Normalized Structural Pixel Diff
+[ PyAV Keyframe Turbo (NONKEY Skip) ]         ───► Skips >99% inter-frames before decoding
            │
            ▼
-[ Transition Refinement Pass ]  ───► 1-second fine scan to lock exact Last-Stable-Frame
+[ Binary-Search 1s Refinement ]               ───► Locks exact Last-Stable-Frame (~2–3 probes)
            │
            ▼
-[ Quality & Blurring Filters ]  ───► Laplacian variance blur check + 20% webcam mask
+[ Quality & Webcam Filters ]                  ───► Laplacian blur check + 20% corner mask
            │
            ▼
 ┌───────────────────────────────┬───────────────────────────────┐
 │                               │                               │
 ▼                               ▼                               ▼
 Clickable Landscape PDF      Obsidian Notes Bundle      PowerPoint Presentation
-  (.pdf with hyperlinks)       (Notes.md + screens/)           (.pptx 16:9)
+  (Parallel JPEG, links)       (Notes.md + screens/)           (.pptx 16:9)
 ```
 
 ---
