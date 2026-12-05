@@ -1,6 +1,6 @@
 # 📺 YT Screen Extractor
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-blue.svg?style=flat-square)](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg?style=flat-square)](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B-informational?style=flat-square)](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases)
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg?style=flat-square)](LICENSE)
 
@@ -16,10 +16,9 @@ An intelligent desktop application that ingests YouTube videos, automatically id
 
 ## ⚡ Key Highlights
 
-- **⚡ Fast Stream Mode (Zero-Download for 12+ Hour Videos)**:
-  - Streams frames directly over the network via direct HTTPS video streams.
-  - No need to wait for or store 10–15 GB of raw video files on your hard drive!
-  - Processes a 1-hour presentation in **under 30 seconds** (~100x real-time speed).
+- **🚀 Turbo Mode (`v1.1` PyAV Keyframe Engine — 12x Faster)**:
+  - Uses multi-threaded PyAV `NONKEY` decoding + chunked H.264 stream fetching (with automatic temp cleanup) alongside a Zero-Download stream mode.
+  - Processes a **5h 43m full technical course** in **~4 minutes** (~80x+ real-time speed)!
 
 - **📌 YouTube Chapter-Based Extraction**:
   - Automatically parses official YouTube chapters and description timestamps.
@@ -59,7 +58,7 @@ An intelligent desktop application that ingests YouTube videos, automatically id
 ## 🚀 Quick Start / How to Run
 
 ### Option 1: Standalone Windows App (No Python Required)
-1. Download the release: [**⚡ Download YTScreenExtractor-v1.0-Windows.zip**](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/download/v1.0.0/YTScreenExtractor-v1.0-Windows.zip) (or view the [v1.0.0 Release Notes](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/tag/v1.0.0)).
+1. Download the latest release: [**⚡ Download YTScreenExtractor-v1.1-Windows.zip**](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/download/v1.1.0/YTScreenExtractor-v1.1-Windows.zip) (or view the [v1.1.0 Release Notes](https://github.com/kaushiksaha-dev/yt-screen-extractor-app/releases/tag/v1.1.0)).
 2. Extract the ZIP file to any folder on your PC (e.g. `C:\YTScreenExtractor`).
 3. Double-click `YTScreenExtractor.exe`.
 4. The application will automatically open in your default web browser — ready to use!
